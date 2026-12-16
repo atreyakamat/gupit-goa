@@ -15,7 +15,7 @@ import {
   Notice,
   Screen,
 } from '@/components/ui';
-import { adminApi, adminErrorText } from '@/features/admin/api';
+import { adminApi, adminErrorText, candidateOrigin } from '@/features/admin/api';
 import { ListRow } from '@/features/admin/ui';
 import { colors, spacing } from '@/theme/tokens';
 
@@ -112,7 +112,7 @@ export default function Candidates() {
                 subtitle={[
                   item.proposed_category_slug ?? 'no category',
                   item.proposed_locality,
-                  item.discovered_by === 'manual' ? 'manual lead' : 'research worker',
+                  candidateOrigin(item.discovered_by).toLowerCase(),
                 ]
                   .filter(Boolean)
                   .join(' · ')}

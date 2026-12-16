@@ -57,6 +57,12 @@ export default function More() {
           onPress={() => router.push('/account')}
         />
         <Item
+          icon="add-circle-outline"
+          label="Suggest a place"
+          detail="Found a spot that is not on the map? Add it from where you stand."
+          onPress={() => router.push('/suggest')}
+        />
+        <Item
           icon="shield-checkmark-outline"
           label="Privacy"
           detail="What the app uses, and what it never keeps"

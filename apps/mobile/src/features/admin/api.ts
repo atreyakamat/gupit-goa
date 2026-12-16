@@ -219,6 +219,13 @@ export interface AuditRow {
   actor_user_id: string | null;
 }
 
+/** Where a candidate came from, as shown to reviewers. */
+export function candidateOrigin(discoveredBy: string): string {
+  if (discoveredBy === 'manual') return 'Manual lead';
+  if (discoveredBy === 'user_submission') return 'Visitor suggestion';
+  return 'Research worker';
+}
+
 export const adminApi = {
   dashboard: () => call<Dashboard>('admin_dashboard'),
   analytics: (days: number) =>

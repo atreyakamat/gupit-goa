@@ -79,6 +79,7 @@ export default function RootLayout() {
           <Stack.Screen name="privacy" options={{ title: 'Privacy' }} />
           <Stack.Screen name="about" options={{ title: 'About and verification' }} />
           <Stack.Screen name="partner-link" options={{ title: 'Link partner device' }} />
+          <Stack.Screen name="suggest" options={{ title: 'Suggest a place' }} />
           <Stack.Screen name="account" options={{ title: 'Account' }} />
           <Stack.Screen name="team-sign-in" options={{ title: 'Team sign-in' }} />
           <Stack.Screen name="admin" options={{ headerShown: false }} />

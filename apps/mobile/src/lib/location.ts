@@ -34,3 +34,29 @@ export async function getPositionOnce(): Promise<PositionResult> {
 export async function hasLocationPermission(): Promise<boolean> {
   return (await Location.getForegroundPermissionsAsync()).granted;
 }
+
+export type AccurateFix =
+  | { status: 'granted'; position: LatLng; accuracyM: number | null }
+  | { status: 'denied'; canAskAgain: boolean }
+  | { status: 'unavailable' };
+
+/**
+ * One high-accuracy fix for suggesting a place, with the phone's own accuracy estimate.
+ * Like getPositionOnce it is foreground only and in memory only. It deliberately does not
+ * update the shared "near me" position, so suggesting a place never moves the Explore map.
+ */
+export async function getAccurateFixOnce(): Promise<AccurateFix> {
+  const permission = await Location.requestForegroundPermissionsAsync();
+  if (!permission.granted) return { status: 'denied', canAskAgain: permission.canAskAgain };
+  try {
+    const fix = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+    if (!fix) return { status: 'unavailable' };
+    return {
+      status: 'granted',
+      position: { lat: fix.coords.latitude, lng: fix.coords.longitude },
+      accuracyM: fix.coords.accuracy ?? null,
+    };
+  } catch {
+    return { status: 'unavailable' };
+  }
+}

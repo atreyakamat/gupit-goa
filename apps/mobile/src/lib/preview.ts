@@ -662,6 +662,9 @@ export function createPreviewApi(): Api {
     async submitProblem() {
       throw new PreviewOnlyError();
     },
+    async submitPlaceSuggestion() {
+      throw new PreviewOnlyError();
+    },
     async trackPartnerEnquiry() {
       return { ok: false };
     },
