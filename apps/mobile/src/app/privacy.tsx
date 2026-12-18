@@ -43,6 +43,17 @@ export default function Privacy() {
         </Card>
       </Section>
 
+      <Section title="Suggesting a place">
+        <Card>
+          <AppText>
+            When you suggest a place, the app reads your location once and sends the pin, the name,
+            the category and any note you wrote to our review team. Nothing is published until a
+            reviewer has checked it. We do not keep a history of where you have been, and your
+            suggestion is not linked to your name or account.
+          </AppText>
+        </Card>
+      </Section>
+
       <Section title="Optional account">
         <Card>
           <AppText>

@@ -174,6 +174,29 @@ const liveApi = {
     );
   },
 
+  /** A visitor's suggestion goes to the review queue. It is never published directly. */
+  async submitPlaceSuggestion(input: {
+    name: string;
+    categorySlug: string | null;
+    position: LatLng;
+    accuracyM: number;
+    note: string | null;
+  }): Promise<{ accepted: boolean; reason?: string | null }> {
+    return rpc(
+      'submit_place_suggestion',
+      {
+        p_name: input.name,
+        p_category_slug: input.categorySlug,
+        p_lat: input.position.lat,
+        p_lng: input.position.lng,
+        p_accuracy_m: input.accuracyM,
+        p_note: input.note,
+        p_installation_token: await getInstallationToken(),
+      },
+      z.object({ accepted: z.boolean(), reason: z.string().nullish() }),
+    );
+  },
+
   trackPartnerEnquiry(input: {
     partnerId: string;
     spotId: string;

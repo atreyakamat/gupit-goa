@@ -54,6 +54,15 @@ Two real defects were found and fixed by these checks: Try-instead silently drop
 - **Map cluster counts** were switched to the font the base map style already loads. The emulator screenshot shows the numbers are still not readable, so this remains an open cosmetic bug.
 - **Usability.** The empty Saved screen explains how to save and links to Explore; privacy text covers the optional account.
 
+## Added in the fourth pull request
+
+- **Visitor place suggestions.** More -> Suggest a place (also a button on Explore). The visitor stands at the place, taps "Use my current location", adds a name, an optional category and note, and sends it. No account is needed.
+  - It lands in the existing review queue as a candidate labelled "Visitor suggestion", with the GPS pin, a "user submitted" warning flag, and the note as unverified local-knowledge evidence. It is never public.
+  - A reviewer approves it into a draft with an unchecked pin, then confirms the pin and publishes it: the same two human steps as every other candidate.
+  - Server checks (migration `20261208000100_place_suggestions.sql`): inside Goa, GPS accuracy of 100 m or better, 2 to 80 character name with no links, handles or phone numbers, known category, note up to 500 characters, 5 suggestions per phone per day, a cap of 300 open visitor suggestions, and duplicate checks against published places, drafts and the queue.
+  - The sender is stored only as a salted hash, in a table no API role can read. 17 database tests and 12 shared-logic tests cover it.
+  - Not built: photos with suggestions, and telling the visitor the outcome (guests are anonymous, so there is nowhere to send it).
+
 ## What is built
 
 **Database** (`supabase/migrations`, 8 files): PostGIS in the `extensions` schema; catalogue, research, crowd, reports, analytics, partners and audit tables; RLS on every table with no guest table access; guest, reviewer and worker RPCs; taxonomy seed (7 groups, 47 subcategories); listing-photo bucket and policies; scheduled-maintenance functions.

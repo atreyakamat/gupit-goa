@@ -18,7 +18,12 @@ import {
   Screen,
   Section,
 } from '@/components/ui';
-import { adminApi, adminErrorText, type CandidateDetail } from '@/features/admin/api';
+import {
+  adminApi,
+  adminErrorText,
+  candidateOrigin,
+  type CandidateDetail,
+} from '@/features/admin/api';
 import { ListRow, ReasonSheet } from '@/features/admin/ui';
 import { useCategories } from '@/lib/hooks';
 import { colors } from '@/theme/tokens';
@@ -151,7 +156,7 @@ export default function CandidateScreen() {
             label={c.review_status.replace(/_/g, ' ')}
             tone={c.review_status === 'blocked' ? 'busy' : 'primary'}
           />
-          <Badge label={c.discovered_by === 'manual' ? 'Manual lead' : 'Research worker'} />
+          <Badge label={candidateOrigin(c.discovered_by)} />
           {c.confidence_score != null ? (
             <Badge label={`Readiness ${c.confidence_score}/100`} />
           ) : null}

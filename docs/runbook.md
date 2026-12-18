@@ -147,3 +147,14 @@ Run before each release and record results:
 - [ ] Replace placeholder icons and splash; confirm brand name, handles and domain.
 - [ ] Run the manual device matrix on release builds.
 - [ ] Confirm every published place meets the checklist and has a current verification date.
+
+## Reviewing visitor suggestions
+
+Visitor suggestions appear under Review and admin -> Candidates with the label "Visitor suggestion" and a "user submitted" warning. For each one:
+
+1. Open it and check the pin on the map. The pin is where the phone said it was, to within 100 m, not a confirmed location.
+2. Confirm the place exists and is open to the public, using a permitted source or a visit. Add that source to the candidate. Do not rely on the visitor note alone.
+3. Fix the name, category, region and locality, and write the access and safety notes.
+4. Approve it into a draft, then confirm the pin on the map and publish. Reject it with a reason if it is private property, unsafe, a business advertising itself, or cannot be verified.
+
+Abuse controls: each phone can send 5 a day, and no more than 300 visitor suggestions can be open at once. If the queue fills, clear it by rejecting or approving; the app then tells visitors to try later.

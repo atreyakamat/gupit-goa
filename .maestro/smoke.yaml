@@ -72,3 +72,11 @@ appId: app.gupitgoa.mobile
     timeout: 15000
 - takeScreenshot: screens/11-account
 - back
+
+# The visitor suggestion screen opens and, in a preview build, says it is switched off.
+- tapOn: 'Suggest a place'
+- extendedWaitUntil:
+    visible: '.*suggestions are switched off.*'
+    timeout: 15000
+- takeScreenshot: screens/12-suggest-place
+- back

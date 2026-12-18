@@ -59,6 +59,11 @@ export default function Explore() {
           onPress={() => setViewMode(viewMode === 'map' ? 'list' : 'map')}
         />
         <IconButton
+          icon="add-circle-outline"
+          label="Suggest a place"
+          onPress={() => router.push('/suggest')}
+        />
+        <IconButton
           icon="options-outline"
           label={activeCount ? `Filters, ${activeCount} active` : 'Filters'}
           active={activeCount > 0}
