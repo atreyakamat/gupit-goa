@@ -1,5 +1,7 @@
 # Gupit Goa
 
+> **Archived project.** Development stopped on 23 December 2026. Nothing is deployed. See [`docs/STATUS.md`](docs/STATUS.md) for what works, what was never done and how to resume.
+
 A native Android and iOS app for deciding where to go in Goa: iconic stops and lesser-known local finds side by side, with practical details, honest crowd levels and a similar, quieter place nearby when somewhere is busy.
 
 There is no website, PWA or web admin in this release. Reviewers work in protected screens inside the same app.
